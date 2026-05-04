@@ -1,4 +1,4 @@
-import { Application, Assets } from "pixi.js";
+import { Application, Assets, BitmapText } from "pixi.js";
 import { Spine } from "@esotericsoftware/spine-pixi-v8";
 
 (async () => {
@@ -11,25 +11,47 @@ import { Spine } from "@esotericsoftware/spine-pixi-v8";
 
   document.getElementById("pixi-container").appendChild(app.canvas);
 
-  // Load assets
   await Assets.load([
     "assets/spineboy-ess.json",
-    "assets/spineboy.atlas"
+    "assets/spineboy.atlas",
+    "https://pixijs.com/assets/bitmap-font/desyrel.xml"
   ]);
 
-  // Create spine
   const spine = Spine.from({
     skeleton: "assets/spineboy-ess.json",
     atlas: "assets/spineboy.atlas"
   });
 
   spine.x = app.screen.width / 2;
-  spine.y = app.screen.height/1;
+  spine.y = app.screen.height / 1;
   spine.scale.set(0.5);
 
   app.stage.addChild(spine);
 
-  // Play animation
   spine.state.setAnimation(0, "death", true);
-  spine.state.timeScale = 1;
+
+  // Counter
+  let count = 0;
+
+  const counterText = new BitmapText({
+    text: `Count: ${count}`,
+    style: {
+      fontFamily: "Desyrel",
+      fontSize: 55,
+      align:"left"
+    }
+  });
+
+  // counterText.x = app.screen.width / 2 - 100;
+  // counterText.y = 100;
+
+  counterText.eventMode = "static";
+  counterText.cursor = "pointer";
+
+  counterText.on("pointerdown", () => {
+    count++;
+    counterText.text = `Count: ${count}`;
+  });
+
+  app.stage.addChild(counterText);
 })();
