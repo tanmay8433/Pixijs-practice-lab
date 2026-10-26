@@ -1,6 +1,6 @@
 import { Application, Assets, BitmapText } from "pixi.js";
 import { Spine } from "@esotericsoftware/spine-pixi-v8";
-
+// एसोटेरिक 
 (async () => {
   const app = new Application();
 
@@ -22,13 +22,26 @@ import { Spine } from "@esotericsoftware/spine-pixi-v8";
     atlas: "assets/spineboy.atlas"
   });
 
-  spine.x = app.screen.width / 2;
-  spine.y = app.screen.height / 1;
+  spine.x = 0;
+  spine.y = app.screen.height
   spine.scale.set(0.5);
 
   app.stage.addChild(spine);
+// spineObject.state.setAnimation(trackIndex, animationName, loop);
+  // spine.state.setAnimation(0, "death", true);
+  spine.state.setAnimation(0, "walk", true);
 
-  spine.state.setAnimation(0, "death", true);
+  // move the Spine character from left to right, and when it reaches the right edge, start again from the left
+const speed = 3;
+
+app.ticker.add((ticker) => {
+  spine.x += speed * ticker.deltaTime;
+
+  // Restart from the left when it reaches the right edge
+  if (spine.x > app.screen.width) {
+    spine.x = -spine.width;
+  }
+});
 
   // Counter
   let count = 0;
